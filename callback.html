@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>qbo-mcp – Connected</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#222}
+textarea{width:100%;height:7em;font:13px ui-monospace,monospace;padding:8px;box-sizing:border-box}
+button{font-size:16px;padding:8px 18px;margin-top:8px;cursor:pointer}.err{color:#b00020}</style></head>
+<body>
+<h1>Almost done</h1>
+<div id="ok">
+<p>Copy the full address below and paste it into the Terminal window where <code>auth.mjs</code> is waiting.</p>
+<textarea id="url" readonly></textarea><br>
+<button id="copy">Copy</button> <span id="done"></span>
+<p><small>This one-time code expires in a few minutes and is useless without the app's secret key. This page sends it nowhere: it only shows it to you.</small></p>
+</div>
+<p id="bad" class="err" hidden>No authorization code was found in this address. Start again by running <code>node auth.mjs</code>.</p>
+<script>
+  const url = location.href;
+  const q = new URLSearchParams(location.search);
+  if (!q.get("code") && !q.get("error")) { document.getElementById("ok").hidden = true; document.getElementById("bad").hidden = false; }
+  document.getElementById("url").value = url;
+  document.getElementById("copy").onclick = async () => {
+    const t = document.getElementById("url"); t.select();
+    try { await navigator.clipboard.writeText(url); } catch { document.execCommand("copy"); }
+    document.getElementById("done").textContent = "Copied ✓";
+  };
+</script>
+</body></html>
