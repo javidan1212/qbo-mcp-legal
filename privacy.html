@@ -9,10 +9,13 @@
 <p>qbo-mcp is a private, single-user tool. Its developer uses it to read their own company's QuickBooks Online data on their own computer. It is not offered to the public or to other businesses.</p>
 
 <h2>What data the app accesses</h2>
-<p>With the user's permission (Intuit's OAuth 2.0 authorization, Accounting scope), the app reads accounting data from the connected QuickBooks Online company. That data includes accounts, transactions, customers, vendors and financial reports. The app is <strong>read-only</strong>: it never creates, changes or deletes data in QuickBooks.</p>
+<p>With the user's permission (Intuit's OAuth 2.0 authorization, Accounting scope), the app reads accounting data from the connected QuickBooks Online company. That data includes accounts, transactions, customers, vendors and financial reports.</p>
+<p>The app can also create and update records in QuickBooks, such as bills, bill payments, expenses, invoices and journal entries, but <strong>only when the user explicitly approves each change</strong>. Before anything is saved, the user is shown exactly what will be written. The app does not delete records. A log of every change is kept on the user's own computer.</p>
 
 <h2>How the data is used</h2>
-<p>The data is used only to answer the user's own questions about their own books, such as reviewing reports and finding errors to correct. It is not sold, rented or shared with any third party, and it is not used for advertising.</p>
+<p>The data is used only to help the user with their own bookkeeping: answering questions about their books, reviewing reports, finding errors and entering transactions they approve. It is not sold, rented or shared with any third party, and it is not used for advertising.</p>
+<h2>Use of AI</h2>
+<p>The user operates the app through Anthropic's Claude, an AI assistant, on their own computer. QuickBooks data requested by the user is sent to Claude only to answer the user's requests. It is not used to train AI models. No change is saved to QuickBooks without the user's explicit approval.</p>
 
 <h2>Where data is stored</h2>
 <p>The app runs only on the user's own computer. The OAuth tokens and app credentials are stored in that computer's macOS Keychain. The app has no server or database of its own and keeps no copy of QuickBooks data. Data is fetched from Intuit when it is requested.</p>
